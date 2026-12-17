@@ -1,0 +1,32 @@
+{
+  "name": "web-register",
+  "version": "0.1.0",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "nuxt dev",
+    "build": "nuxt build",
+    "generate": "nuxt generate",
+    "preview": "nuxt preview",
+    "postinstall": "nuxt prepare",
+    "builduat": "docker buildx build --platform linux/amd64 --build-arg APP_ENV=uat -t git.inet.co.th:5555/irc-reg-fund/web-register:latest --push .",
+    "buildprd": "docker buildx build --platform linux/amd64 --build-arg APP_ENV=prd -t git.inet.co.th:5555/irc-reg-fund/web-register/prd:$npm_package_config_prdVersion --push ."
+  },
+  "config": {
+    "prdVersion": "0.1.0"
+  },
+  "dependencies": {
+    "@iconify-json/clarity": "^1.2.4",
+    "@lucide/vue": "^1.93.0",
+    "@nuxt/ui": "^4.13.3",
+    "nuxt": "^4.4.8",
+    "vue": "^3.5.47",
+    "vue-router": "^4.6.5"
+  },
+  "devDependencies": {
+    "@iconify-json/lucide": "^1.2.167"
+  }
+}
